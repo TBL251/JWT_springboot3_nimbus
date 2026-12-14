@@ -28,6 +28,8 @@ Bài tập thực hành xác thực JWT trên Spring Boot 3 và Spring Security 
 
 ## Cách chạy dự án
 
+Yêu cầu Java 21 (dự án dùng sẵn Maven Wrapper `3.9.9`).
+
 Chạy với MySQL mặc định (cấu hình tại `src/main/resources/application.properties`, cổng `8005`):
 
 ```bash
@@ -36,9 +38,24 @@ Chạy với MySQL mặc định (cấu hình tại `src/main/resources/applicat
 
 Chạy nhanh với cơ sở dữ liệu H2 trong bộ nhớ (không cần cài MySQL):
 
+- Trên Linux/macOS/Git Bash:
+
 ```bash
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 ```
+
+- Trên Windows PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=h2"
+```
+
+- Trên IntelliJ IDEA: mở `Run/Debug Configurations` cho `vn.iotstar.JwtSpringboot3Application`, điền `--spring.profiles.active=h2` vào ô `Program arguments` (hoặc `h2` vào `Active profiles`) rồi bấm `Run`.
+
+Sau khi khởi động trên cổng `8005`:
+
+- Giao diện đăng nhập và quản lý token: `http://localhost:8005/login`
+- Giao diện H2 Console (khi chạy profile `h2`): `http://localhost:8005/h2-console` với `JDBC URL` là `jdbc:h2:mem:jwt_springboot3`, `User Name` là `sa`, mật khẩu để trống.
 
 Chạy kiểm thử tích hợp:
 

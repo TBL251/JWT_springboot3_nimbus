@@ -1,0 +1,25 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDE ###
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+### OS, Tooling & Reference Media (PDF/Images) ###
+.DS_Store
+Thumbs.db
+.impeccable/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.log
